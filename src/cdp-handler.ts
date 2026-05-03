@@ -278,10 +278,9 @@ export class CDPAutoClicker {
 
     private async cdpPollAndClick(): Promise<void> {
         if (!this._running) return;
-        if (this._cdpConnections.size === 0) {
-            await this.cdpScanAndConnect();
-            return;
-        }
+        // Always rescan to pick up new pages (e.g. Launchpad / Agent panel)
+        await this.cdpScanAndConnect();
+        if (this._cdpConnections.size === 0) return;
 
         for (const [id] of this._cdpConnections) {
             try {
